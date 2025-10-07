@@ -9,6 +9,7 @@ import {
   BookCheck,
   BookCopy,
   LogOut,
+  Users,
 } from 'lucide-react';
 
 import {
@@ -32,6 +33,7 @@ const studentLinks = [
 const adminLinks = [
   { href: '/dashboard/admin', label: 'Loan Requests', icon: BookCheck },
   { href: '/dashboard/admin/books', label: 'Manage Books', icon: BookCopy },
+  { href: '/dashboard/admin/students', label: 'Manage Students', icon: Users },
 ];
 
 export function AppSidebar({ role }: { role: 'student' | 'admin' }) {

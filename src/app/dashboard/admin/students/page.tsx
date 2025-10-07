@@ -1,0 +1,143 @@
+'use client';
+import { useState } from 'react';
+import type { Metadata } from 'next';
+import { users } from '@/lib/mock-data';
+import type { User } from '@/lib/types';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
+import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { StudentFormDialog } from '@/components/student-form-dialog';
+
+export default function StudentManagementPage() {
+  const [studentList, setStudentList] = useState<User[]>(users.filter(u => u.role === 'student'));
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [selectedStudent, setSelectedStudent] = useState<User | null>(null);
+
+  const handleAddStudent = () => {
+    setSelectedStudent(null);
+    setIsDialogOpen(true);
+  };
+
+  const handleEditStudent = (student: User) => {
+    setSelectedStudent(student);
+    setIsDialogOpen(true);
+  };
+  
+  const handleSaveStudent = (studentData: User) => {
+    if (selectedStudent) {
+      // Edit existing student
+      setStudentList(studentList.map(s => s.id === studentData.id ? studentData : s));
+    } else {
+      // Add new student
+      const newUser = { ...studentData, id: Math.max(...studentList.map(s => s.id)) + 1 };
+      setStudentList([...studentList, newUser]);
+    }
+    // Note: This only updates the state. In a real app, you'd update mock-data.ts or call an API.
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold font-headline">Student Management</h1>
+          <p className="text-muted-foreground">Add, edit, and manage all student accounts.</p>
+        </div>
+        <Button onClick={handleAddStudent}>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Add New Student
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Student List</CardTitle>
+          <CardDescription>
+            A total of {studentList.length} students in the system.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="hidden w-[100px] sm:table-cell">
+                  <span className="sr-only">Avatar</span>
+                </TableHead>
+                <TableHead>Name</TableHead>
+                <TableHead>NIS</TableHead>
+                <TableHead>Eligibility</TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {studentList.map(student => (
+                <TableRow key={student.id}>
+                  <TableCell className="hidden sm:table-cell">
+                    <Image
+                      alt={student.name}
+                      className="aspect-square rounded-full object-cover"
+                      height="48"
+                      src={student.avatarUrl}
+                      width="48"
+                      data-ai-hint="user avatar"
+                    />
+                  </TableCell>
+                  <TableCell className="font-medium">{student.name}</TableCell>
+                  <TableCell>{student.nis}</TableCell>
+                  <TableCell>
+                     <Badge variant={student.eligibility === 'Eligible' ? 'secondary' : 'destructive'}>
+                        {student.eligibility}
+                      </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          aria-haspopup="true"
+                          size="icon"
+                          variant="ghost"
+                        >
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">Toggle menu</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem onClick={() => handleEditStudent(student)}>Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+      <StudentFormDialog 
+        isOpen={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        student={selectedStudent}
+        onSave={handleSaveStudent}
+      />
+    </div>
+  );
+}
