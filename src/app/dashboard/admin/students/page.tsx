@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import type { Metadata } from 'next';
 import { users } from '@/lib/mock-data';
 import type { User } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,8 +23,43 @@ import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { StudentFormDialog } from '@/components/student-form-dialog';
+import { useLocale } from '@/hooks/use-locale';
+
+const translations = {
+  en: {
+    pageTitle: 'Student Management',
+    pageDescription: 'Add, edit, and manage all student accounts.',
+    addStudent: 'Add New Student',
+    studentList: 'Student List',
+    totalStudents: (count: number) => `A total of ${count} students in the system.`,
+    avatar: 'Avatar',
+    name: 'Name',
+    nis: 'NIS',
+    eligibility: 'Eligibility',
+    actions: 'Actions',
+    edit: 'Edit',
+    delete: 'Delete',
+  },
+  id: {
+    pageTitle: 'Kelola Siswa',
+    pageDescription: 'Tambah, edit, dan kelola semua akun siswa.',
+    addStudent: 'Tambah Siswa Baru',
+    studentList: 'Daftar Siswa',
+    totalStudents: (count: number) => `Total ${count} siswa dalam sistem.`,
+    avatar: 'Avatar',
+    name: 'Nama',
+    nis: 'NIS',
+    eligibility: 'Kelayakan',
+    actions: 'Aksi',
+    edit: 'Edit',
+    delete: 'Hapus',
+  },
+};
 
 export default function StudentManagementPage() {
+  const { locale } = useLocale();
+  const t = translations[locale];
+
   const [studentList, setStudentList] = useState<User[]>(users.filter(u => u.role === 'student'));
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<User | null>(null);
@@ -56,20 +90,20 @@ export default function StudentManagementPage() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold font-headline">Student Management</h1>
-          <p className="text-muted-foreground">Add, edit, and manage all student accounts.</p>
+          <h1 className="text-3xl font-bold font-headline">{t.pageTitle}</h1>
+          <p className="text-muted-foreground">{t.pageDescription}</p>
         </div>
         <Button onClick={handleAddStudent}>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Student
+          {t.addStudent}
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Student List</CardTitle>
+          <CardTitle>{t.studentList}</CardTitle>
           <CardDescription>
-            A total of {studentList.length} students in the system.
+            {t.totalStudents(studentList.length)}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -77,13 +111,13 @@ export default function StudentManagementPage() {
             <TableHeader>
               <TableRow>
                 <TableHead className="hidden w-[100px] sm:table-cell">
-                  <span className="sr-only">Avatar</span>
+                  <span className="sr-only">{t.avatar}</span>
                 </TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>NIS</TableHead>
-                <TableHead>Eligibility</TableHead>
+                <TableHead>{t.name}</TableHead>
+                <TableHead>{t.nis}</TableHead>
+                <TableHead>{t.eligibility}</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t.actions}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -120,9 +154,9 @@ export default function StudentManagementPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => handleEditStudent(student)}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuLabel>{t.actions}</DropdownMenuLabel>
+                        <DropdownMenuItem onClick={() => handleEditStudent(student)}>{t.edit}</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">{t.delete}</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>

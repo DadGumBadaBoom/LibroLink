@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/select';
 import type { User } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import { useLocale } from '@/hooks/use-locale';
 
 interface StudentFormDialogProps {
   student: User | null;
@@ -46,8 +47,53 @@ const formSchema = z.object({
   eligibility: z.enum(['Eligible', 'Ineligible - Overdue Books']),
 });
 
+const translations = {
+  en: {
+    editTitle: 'Edit Student',
+    editDescription: 'Update the details for this student.',
+    addTitle: 'Add New Student',
+    addDescription: 'Enter the details for the new student.',
+    fullName: 'Full Name',
+    fullNamePlaceholder: 'e.g., Jane Doe',
+    nis: 'NIS (Student ID)',
+    nisPlaceholder: 'e.g., 98765',
+    eligibility: 'Eligibility Status',
+    selectEligibility: 'Select eligibility status',
+    eligible: 'Eligible',
+    ineligible: 'Ineligible - Overdue Books',
+    cancel: 'Cancel',
+    save: 'Save Student',
+    toastUpdated: 'Student Updated',
+    toastAdded: 'Student Added',
+    toastDesc: (name: string, action: 'updated' | 'added') => `"${name}" has been successfully ${action}.`,
+  },
+  id: {
+    editTitle: 'Edit Siswa',
+    editDescription: 'Perbarui detail untuk siswa ini.',
+    addTitle: 'Tambah Siswa Baru',
+    addDescription: 'Masukkan detail untuk siswa baru.',
+    fullName: 'Nama Lengkap',
+    fullNamePlaceholder: 'cth., Jane Doe',
+    nis: 'NIS (Nomor Induk Siswa)',
+    nisPlaceholder: 'cth., 98765',
+    eligibility: 'Status Kelayakan',
+    selectEligibility: 'Pilih status kelayakan',
+    eligible: 'Layak',
+    ineligible: 'Tidak Layak - Buku Terlambat',
+    cancel: 'Batal',
+    save: 'Simpan Siswa',
+    toastUpdated: 'Siswa Diperbarui',
+    toastAdded: 'Siswa Ditambahkan',
+    toastDesc: (name: string, action: 'updated' | 'added') => `"${name}" telah berhasil ${action === 'updated' ? 'diperbarui' : 'ditambahkan'}.`,
+  },
+};
+
+
 export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: StudentFormDialogProps) {
   const { toast } = useToast();
+  const { locale } = useLocale();
+  const t = translations[locale];
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -81,15 +127,15 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
     onSave(studentData);
     onOpenChange(false);
     toast({
-      title: `Student ${student ? 'Updated' : 'Added'}`,
-      description: `"${values.name}" has been successfully ${student ? 'updated' : 'added'}.`,
+      title: student ? t.toastUpdated : t.toastAdded,
+      description: t.toastDesc(values.name, student ? 'updated' : 'added'),
     });
   };
 
-  const dialogTitle = student ? 'Edit Student' : 'Add New Student';
+  const dialogTitle = student ? t.editTitle : t.addTitle;
   const dialogDescription = student
-    ? 'Update the details for this student.'
-    : 'Enter the details for the new student.';
+    ? t.editDescription
+    : t.addDescription;
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -105,9 +151,9 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>{t.fullName}</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Jane Doe" {...field} />
+                    <Input placeholder={t.fullNamePlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -118,9 +164,9 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
               name="nis"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>NIS (Student ID)</FormLabel>
+                  <FormLabel>{t.nis}</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., 98765" {...field} />
+                    <Input placeholder={t.nisPlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -131,16 +177,16 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
               name="eligibility"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Eligibility Status</FormLabel>
+                  <FormLabel>{t.eligibility}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select eligibility status" />
+                        <SelectValue placeholder={t.selectEligibility} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="Eligible">Eligible</SelectItem>
-                      <SelectItem value="Ineligible - Overdue Books">Ineligible - Overdue Books</SelectItem>
+                      <SelectItem value="Eligible">{t.eligible}</SelectItem>
+                      <SelectItem value="Ineligible - Overdue Books">{t.ineligible}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -149,9 +195,9 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
             />
             <DialogFooter>
                <DialogClose asChild>
-                <Button type="button" variant="outline">Cancel</Button>
+                <Button type="button" variant="outline">{t.cancel}</Button>
               </DialogClose>
-              <Button type="submit">Save Student</Button>
+              <Button type="submit">{t.save}</Button>
             </DialogFooter>
           </form>
         </Form>
