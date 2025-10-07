@@ -42,7 +42,7 @@ export default function BookSearchPage() {
       <Separator />
 
       <section>
-        <h2 className="text-2xl font-semibold font-headline mb-4">Recomendations</h2>
+        <h2 className="text-2xl font-semibold font-headline mb-4">Recommendations</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
           {books.map(book => (
             <BookCard key={book.id} book={book} />
