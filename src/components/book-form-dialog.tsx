@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -32,11 +32,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { Book, BookCategory } from '@/lib/types';
+import type { Book } from '@/lib/types';
 import { bookCategories } from '@/lib/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
 import { Upload } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface BookFormDialogProps {
   book: Book | null;
@@ -177,135 +178,137 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-md grid-rows-[auto_minmax(0,1fr)_auto] max-h-[90svh] p-0">
+        <DialogHeader className="p-6 pb-0">
           <DialogTitle>{dialogTitle}</DialogTitle>
           <DialogDescription>{dialogDescription}</DialogDescription>
         </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <FormLabel>{t.coverImage}</FormLabel>
-              <div className="flex items-center gap-4">
-                <Image
-                  src={coverImageUrl}
-                  alt="Cover preview"
-                  width={80}
-                  height={120}
-                  className="rounded-md object-cover aspect-[3/4]"
-                />
-                <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
-                  <Upload className="mr-2 h-4 w-4" />
-                  {t.upload}
-                </Button>
-                <Input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={handleFileChange}
-                  className="hidden"
-                  accept="image/*"
-                />
+        <ScrollArea className="h-full">
+          <Form {...form}>
+            <form id="book-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 px-6 py-4">
+              <div className="space-y-2">
+                <FormLabel>{t.coverImage}</FormLabel>
+                <div className="flex items-center gap-4">
+                  <Image
+                    src={coverImageUrl}
+                    alt="Cover preview"
+                    width={80}
+                    height={120}
+                    className="rounded-md object-cover aspect-[3/4]"
+                  />
+                  <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                    <Upload className="mr-2 h-4 w-4" />
+                    {t.upload}
+                  </Button>
+                  <Input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleFileChange}
+                    className="hidden"
+                    accept="image/*"
+                  />
+                </div>
               </div>
-            </div>
 
-            <FormField
-              control={form.control}
-              name="title"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t.title}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={t.titlePlaceholder} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="author"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t.author}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={t.authorPlaceholder} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            
-            <FormField
-              control={form.control}
-              name="isbn"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t.isbn}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={t.isbnPlaceholder} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
-                name="category"
+                name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t.category}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t.selectCategory} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {bookCategories.map(cat => (
-                          <SelectItem key={cat.name} value={cat.name}>{cat.name}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="stock"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t.stock}</FormLabel>
+                    <FormLabel>{t.title}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder={t.stockPlaceholder} {...field} />
+                      <Input placeholder={t.titlePlaceholder} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-            </div>
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t.description}</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder={t.descriptionPlaceholder} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="outline">{t.cancel}</Button>
-              </DialogClose>
-              <Button type="submit">{t.save}</Button>
-            </DialogFooter>
-          </form>
-        </Form>
+              <FormField
+                control={form.control}
+                name="author"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t.author}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t.authorPlaceholder} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <FormField
+                control={form.control}
+                name="isbn"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t.isbn}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t.isbnPlaceholder} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="category"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t.category}</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t.selectCategory} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {bookCategories.map(cat => (
+                            <SelectItem key={cat.name} value={cat.name}>{cat.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="stock"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t.stock}</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder={t.stockPlaceholder} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t.description}</FormLabel>
+                    <FormControl>
+                      <Textarea placeholder={t.descriptionPlaceholder} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </form>
+          </Form>
+        </ScrollArea>
+        <DialogFooter className="p-6 pt-0">
+          <DialogClose asChild>
+            <Button type="button" variant="outline">{t.cancel}</Button>
+          </DialogClose>
+          <Button type="submit" form="book-form">{t.save}</Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
