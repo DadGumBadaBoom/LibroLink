@@ -20,9 +20,12 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, User as UserIcon, Settings, Sun, Moon, Laptop, Globe } from 'lucide-react';
 import type { User } from '@/lib/types';
+import { useLocale } from '@/hooks/use-locale';
 
 export function AppHeader({ user }: { user?: User }) {
   const { setTheme } = useTheme();
+  const { setLocale } = useLocale();
+
   const getInitials = (name: string) => {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   }
@@ -65,10 +68,10 @@ export function AppHeader({ user }: { user?: User }) {
                       </DropdownMenuSubTrigger>
                        <DropdownMenuPortal>
                           <DropdownMenuSubContent>
-                            <DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setLocale('en')}>
                               <span>English</span>
                             </DropdownMenuItem>
-                            <DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setLocale('id')}>
                               <span>Bahasa Indonesia</span>
                             </DropdownMenuItem>
                           </DropdownMenuSubContent>

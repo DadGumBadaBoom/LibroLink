@@ -23,22 +23,40 @@ import {
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
+import { useLocale } from '@/hooks/use-locale';
 
-const studentLinks = [
-  { href: '/dashboard/student', label: 'Dashboard', icon: Home },
-  { href: '/dashboard/student/search', label: 'Search Books', icon: Search },
-  { href: '/dashboard/student/history', label: 'My History', icon: History },
-];
+const studentLinks = {
+  en: [
+    { href: '/dashboard/student', label: 'Dashboard', icon: Home },
+    { href: '/dashboard/student/search', label: 'Search Books', icon: Search },
+    { href: '/dashboard/student/history', label: 'My History', icon: History },
+  ],
+  id: [
+    { href: '/dashboard/student', label: 'Dasbor', icon: Home },
+    { href: '/dashboard/student/search', label: 'Cari Buku', icon: Search },
+    { href: '/dashboard/student/history', label: 'Riwayat Saya', icon: History },
+  ],
+};
 
-const adminLinks = [
-  { href: '/dashboard/admin', label: 'Loan Requests', icon: BookCheck },
-  { href: '/dashboard/admin/books', label: 'Manage Books', icon: BookCopy },
-  { href: '/dashboard/admin/students', label: 'Manage Students', icon: Users },
-];
+const adminLinks = {
+  en: [
+    { href: '/dashboard/admin', label: 'Loan Requests', icon: BookCheck },
+    { href: '/dashboard/admin/books', label: 'Manage Books', icon: BookCopy },
+    { href: '/dashboard/admin/students', label: 'Manage Students', icon: Users },
+  ],
+  id: [
+    { href: '/dashboard/admin', label: 'Permintaan Pinjam', icon: BookCheck },
+    { href: '/dashboard/admin/books', label: 'Kelola Buku', icon: BookCopy },
+    { href: '/dashboard/admin/students', label: 'Kelola Siswa', icon: Users },
+  ],
+};
 
 export function AppSidebar({ role }: { role: 'student' | 'admin' }) {
   const pathname = usePathname();
-  const links = role === 'admin' ? adminLinks : studentLinks;
+  const { locale } = useLocale();
+
+  const links = (role === 'admin' ? adminLinks : studentLinks)[locale];
+  const logoutLabel = locale === 'id' ? 'Keluar' : 'Logout';
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
@@ -67,10 +85,10 @@ export function AppSidebar({ role }: { role: 'student' | 'admin' }) {
         <SidebarSeparator />
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Logout">
+            <SidebarMenuButton asChild tooltip={logoutLabel}>
               <Link href="/">
                 <LogOut />
-                <span>Logout</span>
+                <span>{logoutLabel}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
