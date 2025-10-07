@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useState, useContext, useMemo } from 'react';
+import React, { createContext, useState, useContext, useMemo, useEffect } from 'react';
 
 type Locale = 'en' | 'id';
 
@@ -12,7 +12,19 @@ interface LocaleContextType {
 const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocale] = useState<Locale>('en');
+  const [locale, setLocaleState] = useState<Locale>('en');
+
+  useEffect(() => {
+    const storedLocale = localStorage.getItem('locale') as Locale | null;
+    if (storedLocale) {
+      setLocaleState(storedLocale);
+    }
+  }, []);
+
+  const setLocale = (newLocale: Locale) => {
+    setLocaleState(newLocale);
+    localStorage.setItem('locale', newLocale);
+  };
 
   const value = useMemo(() => ({ locale, setLocale }), [locale]);
 

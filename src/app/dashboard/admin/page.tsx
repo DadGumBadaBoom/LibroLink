@@ -15,10 +15,48 @@ import { Badge } from '@/components/ui/badge';
 import { LoanConfirmationDialog } from '@/components/loan-confirmation-dialog';
 import type { Loan, Book, User } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import { useLocale } from '@/hooks/use-locale';
 
 type DetailedLoan = Loan & { book?: Book, user?: User };
 
+const translations = {
+  en: {
+    title: 'Loan Requests',
+    description: 'Review and process pending book loan requests from students.',
+    pendingRequests: 'Pending Requests',
+    requestsWaiting: (count: number) => `There are ${count} requests waiting for confirmation.`,
+    bookTitle: 'Book Title',
+    student: 'Student',
+    requestDate: 'Request Date',
+    userStatus: 'User Status',
+    actions: 'Actions',
+    review: 'Review',
+    noPendingRequests: 'No pending requests.',
+    loanApproved: 'Loan Approved',
+    loanApprovedDesc: (title: string) => `The request for "${title}" has been approved.`,
+  },
+  id: {
+    title: 'Permintaan Pinjaman',
+    description: 'Tinjau dan proses permintaan pinjaman buku yang tertunda dari siswa.',
+    pendingRequests: 'Permintaan Tertunda',
+    requestsWaiting: (count: number) => `Ada ${count} permintaan menunggu konfirmasi.`,
+    bookTitle: 'Judul Buku',
+    student: 'Siswa',
+    requestDate: 'Tanggal Permintaan',
+    userStatus: 'Status Pengguna',
+    actions: 'Aksi',
+    review: 'Tinjau',
+    noPendingRequests: 'Tidak ada permintaan tertunda.',
+    loanApproved: 'Pinjaman Disetujui',
+    loanApprovedDesc: (title: string) => `Permintaan untuk "${title}" telah disetujui.`,
+  }
+};
+
+
 export default function AdminDashboardPage() {
+  const { locale } = useLocale();
+  const t = translations[locale];
+
   const [pendingLoans, setPendingLoans] = useState<DetailedLoan[]>(
     loans
       .filter(l => l.status === 'Requested')
@@ -40,8 +78,8 @@ export default function AdminDashboardPage() {
     if (!selectedLoan) return;
     setPendingLoans(prev => prev.filter(l => l.id !== selectedLoan.id));
     toast({
-      title: 'Loan Approved',
-      description: `The request for "${selectedLoan.book?.title}" has been approved.`,
+      title: t.loanApproved,
+      description: t.loanApprovedDesc(selectedLoan.book?.title || ''),
     });
     setSelectedLoan(null);
   };
@@ -49,26 +87,26 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Loan Requests</h1>
-        <p className="text-muted-foreground">Review and process pending book loan requests from students.</p>
+        <h1 className="text-3xl font-bold font-headline">{t.title}</h1>
+        <p className="text-muted-foreground">{t.description}</p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Pending Requests</CardTitle>
+          <CardTitle>{t.pendingRequests}</CardTitle>
           <CardDescription>
-            There are {pendingLoans.length} requests waiting for confirmation.
+            {t.requestsWaiting(pendingLoans.length)}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Book Title</TableHead>
-                <TableHead>Student</TableHead>
-                <TableHead>Request Date</TableHead>
-                <TableHead>User Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>{t.bookTitle}</TableHead>
+                <TableHead>{t.student}</TableHead>
+                <TableHead>{t.requestDate}</TableHead>
+                <TableHead>{t.userStatus}</TableHead>
+                <TableHead className="text-right">{t.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -84,14 +122,14 @@ export default function AdminDashboardPage() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button size="sm" onClick={() => handleReviewClick(loan)}>Review</Button>
+                      <Button size="sm" onClick={() => handleReviewClick(loan)}>{t.review}</Button>
                     </TableCell>
                   </TableRow>
                 ))
               ) : (
                 <TableRow>
                   <TableCell colSpan={5} className="h-24 text-center">
-                    No pending requests.
+                    {t.noPendingRequests}
                   </TableCell>
                 </TableRow>
               )}
