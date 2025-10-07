@@ -50,6 +50,7 @@ const formSchema = z.object({
   category: z.enum(['Adventure', 'Mystery', 'Sci-Fi', 'Fantasy', 'History', 'Comics', 'Science', 'Art']),
   stock: z.coerce.number().int().min(0),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
+  coverImageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
 });
 
 const translations = {
@@ -70,6 +71,8 @@ const translations = {
     stockPlaceholder: 'e.g., 5',
     description: 'Description',
     descriptionPlaceholder: 'A short summary of the book...',
+    coverImageUrl: 'Cover Image URL',
+    coverImageUrlPlaceholder: 'https://example.com/image.jpg',
     cancel: 'Cancel',
     save: 'Save Book',
     toastUpdated: 'Book Updated',
@@ -93,6 +96,8 @@ const translations = {
     stockPlaceholder: 'cth., 5',
     description: 'Deskripsi',
     descriptionPlaceholder: 'Ringkasan singkat tentang buku...',
+    coverImageUrl: 'URL Gambar Sampul',
+    coverImageUrlPlaceholder: 'https://example.com/gambar.jpg',
     cancel: 'Batal',
     save: 'Simpan Buku',
     toastUpdated: 'Buku Diperbarui',
@@ -115,6 +120,7 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
       category: 'Adventure',
       stock: 0,
       description: '',
+      coverImageUrl: '',
     },
   });
 
@@ -130,6 +136,7 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
               category: 'Adventure',
               stock: 0,
               description: '',
+              coverImageUrl: '',
             }
       );
     }
@@ -137,7 +144,7 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const bookData: Book = {
-      ...(book || { id: 0, available: values.stock, coverImageUrl: 'https://picsum.photos/seed/newbook/300/450' }),
+      ...(book || { id: 0, available: values.stock }),
       ...values,
       available: book ? book.available : values.stock, // Basic logic for availability
     };
@@ -182,6 +189,19 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
                   <FormLabel>{t.author}</FormLabel>
                   <FormControl>
                     <Input placeholder={t.authorPlaceholder} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="coverImageUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t.coverImageUrl}</FormLabel>
+                  <FormControl>
+                    <Input placeholder={t.coverImageUrlPlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
