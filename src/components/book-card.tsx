@@ -31,12 +31,12 @@ export function BookCard({ book, className, aspectRatio = 'portrait', width = 25
           />
         </div>
       </CardHeader>
-      <div className="bg-[linear-gradient(20deg,hsl(var(--muted))_45%,transparent_45%)]">
-        <CardContent className="p-4 space-y-1 bg-card">
+      <div className="p-4 space-y-2 bg-[linear-gradient(20deg,hsl(var(--card))_55%,hsl(var(--muted))_55%)]">
+        <div className="space-y-1">
           <CardTitle className="text-lg leading-tight font-headline line-clamp-2">{book.title}</CardTitle>
           <p className="text-sm text-muted-foreground">{book.author}</p>
-        </CardContent>
-        <CardFooter className="p-4 pt-0 flex gap-2 items-center bg-card">
+        </div>
+        <CardFooter className="p-0 flex gap-2 items-center">
            <Badge variant={book.available > 0 ? 'secondary' : 'destructive'} className={book.available > 0 ? "bg-green-100 text-green-800" : ""}>
             {book.available > 0 ? `${book.available} Available` : 'Unavailable'}
           </Badge>
