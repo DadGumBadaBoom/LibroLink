@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -33,6 +34,8 @@ import {
 import type { User } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
+import { Upload } from 'lucide-react';
+import { ScrollArea } from './ui/scroll-area';
 
 interface StudentFormDialogProps {
   student: User | null;
@@ -45,6 +48,7 @@ const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   nis: z.string().min(4, { message: 'NIS must be at least 4 characters.' }),
   eligibility: z.enum(['Eligible', 'Ineligible - Overdue Books']),
+  avatarUrl: z.string().url({ message: 'Please enter a valid image URL or upload a file.' }),
 });
 
 const translations = {
@@ -61,6 +65,8 @@ const translations = {
     selectEligibility: 'Select eligibility status',
     eligible: 'Eligible',
     ineligible: 'Ineligible - Overdue Books',
+    avatar: 'Avatar',
+    upload: 'Upload Image',
     cancel: 'Cancel',
     save: 'Save Student',
     toastUpdated: 'Student Updated',
@@ -80,6 +86,8 @@ const translations = {
     selectEligibility: 'Pilih status kelayakan',
     eligible: 'Layak',
     ineligible: 'Tidak Layak - Buku Terlambat',
+    avatar: 'Avatar',
+    upload: 'Unggah Gambar',
     cancel: 'Batal',
     save: 'Simpan Siswa',
     toastUpdated: 'Siswa Diperbarui',
@@ -93,6 +101,7 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
   const { toast } = useToast();
   const { locale } = useLocale();
   const t = translations[locale];
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -100,28 +109,38 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
       name: '',
       nis: '',
       eligibility: 'Eligible',
+      avatarUrl: 'https://picsum.photos/seed/newuser/100/100',
     },
   });
+  
+  const avatarUrl = form.watch('avatarUrl');
 
   useEffect(() => {
-    if (student) {
-      form.reset({
-        name: student.name,
-        nis: student.nis,
-        eligibility: student.eligibility,
-      });
-    } else {
-      form.reset({
+    if (isOpen) {
+      form.reset(student ? student : {
         name: '',
         nis: '',
         eligibility: 'Eligible',
+        avatarUrl: 'https://picsum.photos/seed/newstudent/100/100',
       });
     }
   }, [student, isOpen, form]);
+  
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        form.setValue('avatarUrl', reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const studentData: User = {
-      ...(student || { id: 0, role: 'student', avatarUrl: 'https://picsum.photos/seed/newuser/100/100' }), // Mock data for new student
+      ...(student || { id: 0, role: 'student' }), // Mock data for new student
       ...values,
     };
     onSave(studentData);
@@ -139,13 +158,38 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-md grid-rows-[auto_minmax(0,1fr)_auto] max-h-[90svh] p-0">
+        <DialogHeader className="p-6 pb-0">
           <DialogTitle>{dialogTitle}</DialogTitle>
           <DialogDescription>{dialogDescription}</DialogDescription>
         </DialogHeader>
+        <ScrollArea className="h-full">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+          <form id="student-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 px-6 py-4">
+            <div className="space-y-2">
+              <FormLabel>{t.avatar}</FormLabel>
+              <div className="flex items-center gap-4">
+                <Image
+                  src={avatarUrl}
+                  alt="Avatar preview"
+                  width={80}
+                  height={80}
+                  className="rounded-full object-cover aspect-square"
+                />
+                <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                  <Upload className="mr-2 h-4 w-4" />
+                  {t.upload}
+                </Button>
+                <Input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  className="hidden"
+                  accept="image/*"
+                />
+              </div>
+            </div>
+            
             <FormField
               control={form.control}
               name="name"
@@ -193,14 +237,15 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
                 </FormItem>
               )}
             />
-            <DialogFooter>
-               <DialogClose asChild>
-                <Button type="button" variant="outline">{t.cancel}</Button>
-              </DialogClose>
-              <Button type="submit">{t.save}</Button>
-            </DialogFooter>
           </form>
         </Form>
+        </ScrollArea>
+        <DialogFooter className="p-6 pt-0">
+           <DialogClose asChild>
+            <Button type="button" variant="outline">{t.cancel}</Button>
+          </DialogClose>
+          <Button type="submit" form="student-form">{t.save}</Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
