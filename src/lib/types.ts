@@ -19,6 +19,7 @@ export type Book = {
   available: number;
   coverImageUrl: string;
   description: string;
+  pages?: number;
 };
 
 export type Loan = {

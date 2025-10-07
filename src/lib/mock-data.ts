@@ -22,7 +22,8 @@ export const books: Book[] = [
     stock: 3,
     available: 1,
     coverImageUrl: findImage('fantasy book'),
-    description: 'An adventurous journey to uncover the lost treasures of a forgotten kingdom, blending history with thrilling fiction.'
+    description: 'An adventurous journey to uncover the lost treasures of a forgotten kingdom, blending history with thrilling fiction.',
+    pages: 420
   },
   {
     id: 2,
@@ -33,7 +34,8 @@ export const books: Book[] = [
     stock: 5,
     available: 5,
     coverImageUrl: findImage('science fiction'),
-    description: 'A team of young astronauts embarks on a perilous mission to the Andromeda galaxy, facing cosmic wonders and dangers.'
+    description: 'A team of young astronauts embarks on a perilous mission to the Andromeda galaxy, facing cosmic wonders and dangers.',
+    pages: 350
   },
   {
     id: 3,
@@ -44,7 +46,8 @@ export const books: Book[] = [
     stock: 4,
     available: 2,
     coverImageUrl: findImage('mystery novel'),
-    description: 'A young detective duo in Yogyakarta tries to solve the mystery of a stolen royal heirloom before it\'s too late.'
+    description: 'A young detective duo in Yogyakarta tries to solve the mystery of a stolen royal heirloom before it\'s too late.',
+    pages: 280
   },
   {
     id: 4,
@@ -55,7 +58,8 @@ export const books: Book[] = [
     stock: 10,
     available: 10,
     coverImageUrl: findImage('comic action'),
-    description: 'A beautifully illustrated comic that retells the legendary tale of Gatotkaca, from his miraculous birth to his epic battles.'
+    description: 'A beautifully illustrated comic that retells the legendary tale of Gatotkaca, from his miraculous birth to his epic battles.',
+    pages: 120
   },
   {
     id: 5,
@@ -66,7 +70,8 @@ export const books: Book[] = [
     stock: 2,
     available: 1,
     coverImageUrl: findImage('history education'),
-    description: 'A detailed historical account of the Majapahit empire, its rise to power, its golden age, and its eventual decline.'
+    description: 'A detailed historical account of the Majapahit empire, its rise to power, its golden age, and its eventual decline.',
+    pages: 780
   },
   {
     id: 6,
@@ -77,7 +82,8 @@ export const books: Book[] = [
     stock: 6,
     available: 6,
     coverImageUrl: findImage('science experiment'),
-    description: 'Explores complex physics principles through simple, fun, and relatable examples from our daily lives.'
+    description: 'Explores complex physics principles through simple, fun, and relatable examples from our daily lives.',
+    pages: 250
   },
    {
     id: 7,
@@ -88,7 +94,8 @@ export const books: Book[] = [
     stock: 4,
     available: 4,
     coverImageUrl: findImage('adventure travel'),
-    description: 'A travel diary of exciting adventures across the Indonesian archipelago, from diving in Raja Ampat to hiking in Rinjani.'
+    description: 'A travel diary of exciting adventures across the Indonesian archipelago, from diving in Raja Ampat to hiking in Rinjani.',
+    pages: 310
   },
   {
     id: 8,
@@ -99,7 +106,8 @@ export const books: Book[] = [
     stock: 3,
     available: 2,
     coverImageUrl: findImage('nature art'),
-    description: 'A comprehensive guide to the rich and diverse art forms and cultural heritage found throughout Indonesia.'
+    description: 'A comprehensive guide to the rich and diverse art forms and cultural heritage found throughout Indonesia.',
+    pages: 180
   },
 ];
 

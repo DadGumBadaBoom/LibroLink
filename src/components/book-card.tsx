@@ -3,6 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import type { Book } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { FileText } from 'lucide-react';
 
 interface BookCardProps {
   book: Book;
@@ -34,10 +35,16 @@ export function BookCard({ book, className, aspectRatio = 'portrait', width = 25
         <CardTitle className="text-lg leading-tight font-headline line-clamp-2">{book.title}</CardTitle>
         <p className="text-sm text-muted-foreground">{book.author}</p>
       </CardContent>
-      <CardFooter className="p-4 pt-0">
+      <CardFooter className="p-4 pt-0 flex gap-2 items-center">
          <Badge variant={book.available > 0 ? 'secondary' : 'destructive'} className={book.available > 0 ? "bg-green-100 text-green-800" : ""}>
           {book.available > 0 ? `${book.available} Available` : 'Unavailable'}
         </Badge>
+        {book.pages && (
+          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+            <FileText className="mr-1 h-3 w-3" />
+            {book.pages} pages
+          </Badge>
+        )}
       </CardFooter>
     </Card>
   );
