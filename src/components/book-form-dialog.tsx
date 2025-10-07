@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -35,6 +36,7 @@ import type { Book, BookCategory } from '@/lib/types';
 import { bookCategories } from '@/lib/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
+import { Upload } from 'lucide-react';
 
 interface BookFormDialogProps {
   book: Book | null;
@@ -50,7 +52,7 @@ const formSchema = z.object({
   category: z.enum(['Adventure', 'Mystery', 'Sci-Fi', 'Fantasy', 'History', 'Comics', 'Science', 'Art']),
   stock: z.coerce.number().int().min(0),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
-  coverImageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
+  coverImageUrl: z.string().url({ message: 'Please enter a valid image URL or upload a file.' }),
 });
 
 const translations = {
@@ -71,8 +73,8 @@ const translations = {
     stockPlaceholder: 'e.g., 5',
     description: 'Description',
     descriptionPlaceholder: 'A short summary of the book...',
-    coverImageUrl: 'Cover Image URL',
-    coverImageUrlPlaceholder: 'https://example.com/image.jpg',
+    coverImage: 'Cover Image',
+    upload: 'Upload Image',
     cancel: 'Cancel',
     save: 'Save Book',
     toastUpdated: 'Book Updated',
@@ -85,7 +87,7 @@ const translations = {
     addTitle: 'Tambah Buku Baru',
     addDescription: 'Masukkan detail untuk buku baru.',
     title: 'Judul',
-    titlePlaceholder: 'cth., The Secret of the Sunda Kingdom',
+    titlePlaceholder: 'cth., Laskar Pelangi',
     author: 'Penulis',
     authorPlaceholder: 'cth., Andrea Hirata',
     isbn: 'ISBN',
@@ -96,8 +98,8 @@ const translations = {
     stockPlaceholder: 'cth., 5',
     description: 'Deskripsi',
     descriptionPlaceholder: 'Ringkasan singkat tentang buku...',
-    coverImageUrl: 'URL Gambar Sampul',
-    coverImageUrlPlaceholder: 'https://example.com/gambar.jpg',
+    coverImage: 'Gambar Sampul',
+    upload: 'Unggah Gambar',
     cancel: 'Batal',
     save: 'Simpan Buku',
     toastUpdated: 'Buku Diperbarui',
@@ -110,6 +112,7 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
   const { toast } = useToast();
   const { locale } = useLocale();
   const t = translations[locale];
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -120,9 +123,11 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
       category: 'Adventure',
       stock: 0,
       description: '',
-      coverImageUrl: '',
+      coverImageUrl: 'https://picsum.photos/seed/placeholder/300/450',
     },
   });
+
+  const coverImageUrl = form.watch('coverImageUrl');
 
   useEffect(() => {
     if (isOpen) {
@@ -136,17 +141,28 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
               category: 'Adventure',
               stock: 0,
               description: '',
-              coverImageUrl: '',
+              coverImageUrl: 'https://picsum.photos/seed/newbook/300/450',
             }
       );
     }
   }, [book, isOpen, form]);
 
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        form.setValue('coverImageUrl', reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const bookData: Book = {
       ...(book || { id: 0, available: values.stock }),
       ...values,
-      available: book ? book.available : values.stock, // Basic logic for availability
+      available: book ? book.available : values.stock, 
     };
     onSave(bookData);
     onOpenChange(false);
@@ -168,6 +184,30 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <div className="space-y-2">
+              <FormLabel>{t.coverImage}</FormLabel>
+              <div className="flex items-center gap-4">
+                <Image
+                  src={coverImageUrl}
+                  alt="Cover preview"
+                  width={80}
+                  height={120}
+                  className="rounded-md object-cover aspect-[3/4]"
+                />
+                <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                  <Upload className="mr-2 h-4 w-4" />
+                  {t.upload}
+                </Button>
+                <Input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  className="hidden"
+                  accept="image/*"
+                />
+              </div>
+            </div>
+
             <FormField
               control={form.control}
               name="title"
@@ -194,19 +234,7 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
                 </FormItem>
               )}
             />
-             <FormField
-              control={form.control}
-              name="coverImageUrl"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t.coverImageUrl}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={t.coverImageUrlPlaceholder} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            
             <FormField
               control={form.control}
               name="isbn"
