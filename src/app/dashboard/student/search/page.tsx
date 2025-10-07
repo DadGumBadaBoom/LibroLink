@@ -29,7 +29,7 @@ export default function BookSearchPage() {
           {bookCategories.map(category => (
             <Card key={category.name} className="group hover:bg-secondary transition-colors cursor-pointer">
               <CardHeader className="flex flex-row items-center gap-4">
-                <category.icon className="h-8 w-8 text-primary group-hover:scale-110 transition-transform" />
+                <category.icon className="h-8 w-8 text-[#1d4ed8] group-hover:scale-110 transition-transform" />
                 <div>
                   <CardTitle className="text-lg">{category.name}</CardTitle>
                 </div>
