@@ -1,5 +1,6 @@
 import type { User, Book, Loan, BookCategory } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Compass, KeyRound, Rocket, Sparkles, ScrollText, MessageSquareQuote, FlaskConical, Palette } from 'lucide-react';
 
 function findImage(hint: string) {
   return PlaceHolderImages.find(img => img.imageHint.includes(hint))?.imageUrl ?? 'https://picsum.photos/seed/error/300/450';
@@ -112,12 +113,12 @@ export const loans: Loan[] = [
 ];
 
 export const bookCategories: { name: BookCategory; icon: React.ComponentType<{ className?: string }> }[] = [
-    { name: 'Adventure', icon: require('lucide-react').Compass },
-    { name: 'Mystery', icon: require('lucide-react').KeyRound },
-    { name: 'Sci-Fi', icon: require('lucide-react').Rocket },
-    { name: 'Fantasy', icon: require('lucide-react').Sparkles },
-    { name: 'History', icon: require('lucide-react').ScrollText },
-    { name: 'Comics', icon: require('lucide-react').MessageSquareQuote },
-    { name: 'Science', icon: require('lucide-react').FlaskConical },
-    { name: 'Art', icon: require('lucide-react').Palette },
+    { name: 'Adventure', icon: Compass },
+    { name: 'Mystery', icon: KeyRound },
+    { name: 'Sci-Fi', icon: Rocket },
+    { name: 'Fantasy', icon: Sparkles },
+    { name: 'History', icon: ScrollText },
+    { name: 'Comics', icon: MessageSquareQuote },
+    { name: 'Science', icon: FlaskConical },
+    { name: 'Art', icon: Palette },
 ];
