@@ -1,51 +1,6 @@
 import type { User, Book, Loan, BookCategory } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Compass, Rocket, Sparkles, ScrollText, MessageSquareQuote, FlaskConical, Palette } from 'lucide-react';
-
-const KeyFromWords = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 100 100"
-    {...props}
-  >
-    <style>
-      {`
-        .book-text {
-          font-family: Arial, sans-serif;
-          font-size: 3px;
-          fill: currentColor;
-        }
-      `}
-    </style>
-    <text className="book-text" transform="rotate(-15.82 25.04 22.86)">book</text>
-    <text className="book-text" transform="rotate(-31.64 22.75 25.13)">book</text>
-    <text className="book-text" transform="rotate(-47.46 20.35 27.53)">book</text>
-    <text className="book-text" transform="rotate(-63.28 17.81 30.15)">book</text>
-    <text className="book-text" transform="rotate(-79.1 15.11 33.02)">book</text>
-    <text className="book-text" transform="rotate(-94.92 12.24 36.19)">book</text>
-    <text className="book-text" transform="rotate(-110.74 9.17 39.71)">book</text>
-    <text className="book-text" transform="rotate(-126.56 5.86 43.63)">book</text>
-    <text className="book-text" transform="rotate(-142.38 2.29 47.98)">book</text>
-    <text className="book-text" transform="rotate(-158.2 -1.55 52.81)">book</text>
-    <text className="book-text" transform="rotate(180 32.5 25)">book</text>
-    <text className="book-text" x="32" y="30">book</text>
-    <text className="book-text" x="32" y="35">book</text>
-    <text className="book-text" x="32" y="40">book</text>
-    <text className="book-text" x="32" y="45">book</text>
-    <text className="book-text" x="32" y="50">book</text>
-    <text className="book-text" x="32" y="55">book</text>
-    <text className="book-text" x="32" y="60">book</text>
-    <text className="book-text" x="32" y="65">book</text>
-    <text className="book-text" x="32" y="70">book</text>
-    <text className="book-text" x="32" y="75">book</text>
-    <text className="book-text" x="50" y="75">book</text>
-    <text className="book-text" x="60" y="75">book</text>
-    <text className="book-text" x="32" y="82">book</text>
-    <text className="book-text" x="50" y="82">book</text>
-    <text className="book-text" x="60" y="82">book</text>
-  </svg>
-);
-
+import { Compass, Rocket, Sparkles, ScrollText, MessageSquareQuote, FlaskConical, Palette, KeyRound } from 'lucide-react';
 
 function findImage(hint: string) {
   return PlaceHolderImages.find(img => img.imageHint.includes(hint))?.imageUrl ?? 'https://picsum.photos/seed/error/300/450';
@@ -167,7 +122,7 @@ export const loans: Loan[] = [
 
 export const bookCategories: { name: BookCategory; icon: React.ComponentType<{ className?: string }> }[] = [
     { name: 'Adventure', icon: Compass },
-    { name: 'Mystery', icon: KeyFromWords },
+    { name: 'Mystery', icon: KeyRound },
     { name: 'Sci-Fi', icon: Rocket },
     { name: 'Fantasy', icon: Sparkles },
     { name: 'History', icon: ScrollText },
