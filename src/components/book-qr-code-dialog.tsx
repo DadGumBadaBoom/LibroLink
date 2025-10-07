@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import type { Book } from '@/lib/types';
 import { useLocale } from '@/hooks/use-locale';
 import { Printer } from 'lucide-react';
+import { Logo } from '@/components/logo';
 
 interface BookQrCodeDialogProps {
   book: Book | null;
@@ -55,7 +56,7 @@ export function BookQrCodeDialog({ book, isOpen, onOpenChange }: BookQrCodeDialo
     title: book.title,
     author: book.author,
     isbn: book.isbn,
-  });
+  }, null, 2);
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -65,13 +66,20 @@ export function BookQrCodeDialog({ book, isOpen, onOpenChange }: BookQrCodeDialo
           <DialogDescription>{t.description}</DialogDescription>
         </DialogHeader>
 
-        <div ref={printRef} className="py-4 px-8 flex flex-col items-center justify-center text-center bg-white text-black">
-          <h3 className="text-xl font-bold font-headline">{book.title}</h3>
-          <p className="text-sm mb-4">{book.author}</p>
-          <div className="bg-white p-4 rounded-md">
-            <QRCode value={qrCodeValue} size={200} />
+        <div className="flex items-center justify-center p-4 bg-muted rounded-md">
+          <div ref={printRef} className="p-4 bg-white text-black aspect-[3/4] w-64 flex flex-col items-center justify-between rounded-md border border-dashed">
+            <div className="text-center">
+              <h3 className="text-base font-bold font-headline leading-tight">{book.title}</h3>
+              <p className="text-xs">{book.author}</p>
+            </div>
+            <div className="p-2 bg-white rounded-md">
+              <QRCode value={qrCodeValue} size={128} />
+            </div>
+            <div className="text-center">
+              <Logo className="w-20 mx-auto" />
+              <p className="text-[8px] mt-1">ISBN: {book.isbn}</p>
+            </div>
           </div>
-          <p className="mt-4 text-xs">ISBN: {book.isbn}</p>
         </div>
         
         <DialogFooter>

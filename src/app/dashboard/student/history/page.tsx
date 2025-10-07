@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+'use client';
 import { users, books, loans } from '@/lib/mock-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -12,12 +12,53 @@ import {
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { useLocale } from '@/hooks/use-locale';
 
-export const metadata: Metadata = {
-  title: 'Borrowing History | LibroLink',
+const translations = {
+  en: {
+    title: 'Your Reading History',
+    description: 'A complete record of all books you\'ve requested and borrowed.',
+    allLoans: 'All Loans',
+    loanCount: (count: number) => `You have ${count} loans in your history.`,
+    cover: 'Cover',
+    tableTitle: 'Title',
+    date: 'Date',
+    status: 'Status',
+    requestedOn: 'Requested on',
+    borrowed: 'Borrowed',
+    due: 'Due',
+    statuses: {
+      Returned: 'Returned',
+      Borrowed: 'Borrowed',
+      Overdue: 'Overdue',
+      Requested: 'Requested',
+    }
+  },
+  id: {
+    title: 'Riwayat Baca Anda',
+    description: 'Catatan lengkap semua buku yang pernah Anda minta dan pinjam.',
+    allLoans: 'Semua Pinjaman',
+    loanCount: (count: number) => `Anda memiliki ${count} pinjaman dalam riwayat.`,
+    cover: 'Sampul',
+    tableTitle: 'Judul',
+    date: 'Tanggal',
+    status: 'Status',
+    requestedOn: 'Diminta pada',
+    borrowed: 'Dipinjam',
+    due: 'Jatuh Tempo',
+    statuses: {
+      Returned: 'Dikembalikan',
+      Borrowed: 'Dipinjam',
+      Overdue: 'Terlambat',
+      Requested: 'Diminta',
+    }
+  }
 };
 
 export default function HistoryPage() {
+  const { locale } = useLocale();
+  const t = translations[locale];
+
   const currentUser = users.find(u => u.id === 1); // Mock current user
   if (!currentUser) return null;
 
@@ -47,25 +88,25 @@ export default function HistoryPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Your Reading History</h1>
-        <p className="text-muted-foreground">A complete record of all books you've requested and borrowed.</p>
+        <h1 className="text-3xl font-bold font-headline">{t.title}</h1>
+        <p className="text-muted-foreground">{t.description}</p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>All Loans</CardTitle>
+          <CardTitle>{t.allLoans}</CardTitle>
           <CardDescription>
-            You have {userLoans.length} loans in your history.
+            {t.loanCount(userLoans.length)}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="hidden sm:table-cell">Cover</TableHead>
-                <TableHead>Title</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead className="text-right">Status</TableHead>
+                <TableHead className="hidden sm:table-cell">{t.cover}</TableHead>
+                <TableHead>{t.tableTitle}</TableHead>
+                <TableHead>{t.date}</TableHead>
+                <TableHead className="text-right">{t.status}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -90,11 +131,11 @@ export default function HistoryPage() {
                   <TableCell>
                     <div className="flex flex-col text-sm">
                       {loan.status === 'Requested' ? (
-                        <span>Requested on {loan.requestDate}</span>
+                        <span>{t.requestedOn} {loan.requestDate}</span>
                       ) : (
                         <>
-                          <span>Borrowed: {loan.borrowDate}</span>
-                          <span className="text-muted-foreground">Due: {loan.dueDate}</span>
+                          <span>{t.borrowed}: {loan.borrowDate}</span>
+                          <span className="text-muted-foreground">{t.due}: {loan.dueDate}</span>
                         </>
                       )}
                     </div>
@@ -102,7 +143,7 @@ export default function HistoryPage() {
                   <TableCell className="text-right">
                     <Badge variant={getStatusVariant(loan.status)} 
                       className={cn(loan.status === 'Borrowed' ? 'bg-blue-100 text-blue-800' : loan.status === 'Returned' ? 'bg-green-100 text-green-800' : '')}>
-                      {loan.status}
+                      {t.statuses[loan.status as keyof typeof t.statuses] || loan.status}
                     </Badge>
                   </TableCell>
                 </TableRow>
