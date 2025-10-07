@@ -39,6 +39,8 @@ const translations = {
     actions: 'Actions',
     edit: 'Edit',
     delete: 'Delete',
+    eligible: 'Eligible',
+    ineligible: 'Ineligible - Overdue Books',
   },
   id: {
     pageTitle: 'Kelola Siswa',
@@ -53,6 +55,8 @@ const translations = {
     actions: 'Aksi',
     edit: 'Edit',
     delete: 'Hapus',
+    eligible: 'Layak',
+    ineligible: 'Tidak Layak - Buku Terlambat',
   },
 };
 
@@ -84,6 +88,13 @@ export default function StudentManagementPage() {
       setStudentList([...studentList, newUser]);
     }
     // Note: This only updates the state. In a real app, you'd update mock-data.ts or call an API.
+  };
+  
+  const getEligibilityText = (eligibility: 'Eligible' | 'Ineligible - Overdue Books') => {
+    if (eligibility === 'Eligible') {
+      return t.eligible;
+    }
+    return t.ineligible;
   };
 
   return (
@@ -138,7 +149,7 @@ export default function StudentManagementPage() {
                   <TableCell>{student.nis}</TableCell>
                   <TableCell>
                      <Badge variant={student.eligibility === 'Eligible' ? 'secondary' : 'destructive'}>
-                        {student.eligibility}
+                        {getEligibilityText(student.eligibility)}
                       </Badge>
                   </TableCell>
                   <TableCell>
