@@ -17,13 +17,15 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, QrCode } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale';
 import { BookFormDialog } from '@/components/book-form-dialog';
+import { BookQrCodeDialog } from '@/components/book-qr-code-dialog';
 
 const translations = {
   en: {
@@ -40,6 +42,7 @@ const translations = {
     actions: 'Actions',
     edit: 'Edit',
     delete: 'Delete',
+    printQrCode: 'Print QR Code',
   },
   id: {
     pageTitle: 'Kelola Buku',
@@ -52,9 +55,10 @@ const translations = {
     author: 'Penulis',
     category: 'Kategori',
     stock: 'Stok',
-actions: 'Aksi',
+    actions: 'Aksi',
     edit: 'Edit',
     delete: 'Hapus',
+    printQrCode: 'Cetak QR Code',
   },
 };
 
@@ -63,22 +67,28 @@ export default function BookManagementPage() {
   const t = translations[locale];
   
   const [bookList, setBookList] = useState<Book[]>(books);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isFormDialogOpen, setIsFormDialogOpen] = useState(false);
+  const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
 
   const handleAddNewBook = () => {
     setSelectedBook(null);
-    setIsDialogOpen(true);
+    setIsFormDialogOpen(true);
   };
   
   const handleEditBook = (book: Book) => {
     setSelectedBook(book);
-    setIsDialogOpen(true);
+    setIsFormDialogOpen(true);
   };
+  
+  const handlePrintQr = (book: Book) => {
+    setSelectedBook(book);
+    setIsQrDialogOpen(true);
+  }
 
   const handleSaveBook = (bookData: Book) => {
     // This is mock logic, in a real app you would handle API calls
-    if (selectedBook) {
+    if (selectedBook && bookData.id !== 0) {
       setBookList(prev => prev.map(b => b.id === bookData.id ? bookData : b));
     } else {
       const newBook = { ...bookData, id: Math.max(...bookList.map(b => b.id), 0) + 1 };
@@ -155,6 +165,11 @@ export default function BookManagementPage() {
                       <DropdownMenuContent align="end">
                         <DropdownMenuLabel>{t.actions}</DropdownMenuLabel>
                         <DropdownMenuItem onClick={() => handleEditBook(book)}>{t.edit}</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handlePrintQr(book)}>
+                          <QrCode className="mr-2 h-4 w-4" />
+                          {t.printQrCode}
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
                         <DropdownMenuItem className="text-destructive">{t.delete}</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -167,10 +182,16 @@ export default function BookManagementPage() {
       </Card>
       
       <BookFormDialog
-        isOpen={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
+        isOpen={isFormDialogOpen}
+        onOpenChange={setIsFormDialogOpen}
         book={selectedBook}
         onSave={handleSaveBook}
+      />
+      
+      <BookQrCodeDialog
+        isOpen={isQrDialogOpen}
+        onOpenChange={setIsQrDialogOpen}
+        book={selectedBook}
       />
     </div>
   );
