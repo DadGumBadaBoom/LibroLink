@@ -36,7 +36,7 @@ import type { Book } from '@/lib/types';
 import { bookCategories } from '@/lib/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
-import { Upload } from 'lucide-react';
+import { Upload, Trash2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface BookFormDialogProps {
@@ -76,6 +76,7 @@ const translations = {
     descriptionPlaceholder: 'A short summary of the book...',
     coverImage: 'Cover Image',
     upload: 'Upload Image',
+    remove: 'Remove',
     cancel: 'Cancel',
     save: 'Save Book',
     toastUpdated: 'Book Updated',
@@ -101,6 +102,7 @@ const translations = {
     descriptionPlaceholder: 'Ringkasan singkat tentang buku...',
     coverImage: 'Gambar Sampul',
     upload: 'Unggah Gambar',
+    remove: 'Hapus',
     cancel: 'Batal',
     save: 'Simpan Buku',
     toastUpdated: 'Buku Diperbarui',
@@ -115,6 +117,8 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
   const t = translations[locale];
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const defaultCover = 'https://picsum.photos/seed/placeholder/300/450';
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -124,7 +128,7 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
       category: 'Adventure',
       stock: 0,
       description: '',
-      coverImageUrl: 'https://picsum.photos/seed/placeholder/300/450',
+      coverImageUrl: defaultCover,
     },
   });
 
@@ -157,6 +161,10 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleRemoveImage = () => {
+    form.setValue('coverImageUrl', defaultCover);
   };
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
@@ -196,10 +204,15 @@ export function BookFormDialog({ book, isOpen, onOpenChange, onSave }: BookFormD
                     height={120}
                     className="rounded-md object-cover aspect-[3/4]"
                   />
-                  <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
-                    <Upload className="mr-2 h-4 w-4" />
-                    {t.upload}
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                      <Upload className="mr-2 h-4 w-4" />
+                      {t.upload}
+                    </Button>
+                     <Button type="button" variant="ghost" size="icon" onClick={handleRemoveImage} aria-label={t.remove}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                   <Input
                     type="file"
                     ref={fileInputRef}
