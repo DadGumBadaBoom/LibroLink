@@ -67,7 +67,12 @@ export function LoanConfirmationDialog({ loan, isOpen, onOpenChange, onConfirm }
             <CardContent className="space-y-2 text-sm">
               <p><strong>Title:</strong> {loan.book?.title}</p>
               <p><strong>Author:</strong> {loan.book?.author}</p>
-              <p><strong>Availability:</strong> <Badge variant={loan.book && loan.book.available > 0 ? 'secondary' : 'destructive'}>{loan.book && loan.book.available > 0 ? `${loan.book.available} in stock` : 'Out of Stock'}</Badge></p>
+              <div className="flex items-center gap-2">
+                <strong>Availability:</strong>
+                <Badge variant={loan.book && loan.book.available > 0 ? 'secondary' : 'destructive'}>
+                  {loan.book && loan.book.available > 0 ? `${loan.book.available} in stock` : 'Out of Stock'}
+                </Badge>
+              </div>
             </CardContent>
           </Card>
           <Card>
@@ -77,7 +82,12 @@ export function LoanConfirmationDialog({ loan, isOpen, onOpenChange, onConfirm }
             <CardContent className="space-y-2 text-sm">
               <p><strong>Name:</strong> {loan.user?.name}</p>
               <p><strong>NIS:</strong> {loan.user?.nis}</p>
-              <p><strong>Status:</strong> <Badge variant={loan.user?.eligibility === 'Eligible' ? 'secondary' : 'destructive'}>{loan.user?.eligibility}</Badge></p>
+              <div className="flex items-center gap-2">
+                <strong>Status:</strong>
+                <Badge variant={loan.user?.eligibility === 'Eligible' ? 'secondary' : 'destructive'}>
+                  {loan.user?.eligibility}
+                </Badge>
+              </div>
             </CardContent>
           </Card>
         </div>
