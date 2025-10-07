@@ -1,5 +1,7 @@
-import type { Metadata } from 'next';
+'use client';
+import { useState } from 'react';
 import { books } from '@/lib/mock-data';
+import type { Book } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
@@ -14,37 +16,95 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { useLocale } from '@/hooks/use-locale';
+import { BookFormDialog } from '@/components/book-form-dialog';
 
-export const metadata: Metadata = {
-  title: 'Book Management | LibroLink',
+const translations = {
+  en: {
+    pageTitle: 'Book Management',
+    pageDescription: 'Add, edit, and manage all books in the library catalog.',
+    addNewBook: 'Add New Book',
+    bookCatalog: 'Book Catalog',
+    totalBooks: (count: number) => `A total of ${count} books in the system.`,
+    cover: 'Cover',
+    title: 'Title',
+    author: 'Author',
+    category: 'Category',
+    stock: 'Stock',
+    actions: 'Actions',
+    edit: 'Edit',
+    delete: 'Delete',
+  },
+  id: {
+    pageTitle: 'Kelola Buku',
+    pageDescription: 'Tambah, edit, dan kelola semua buku di katalog perpustakaan.',
+    addNewBook: 'Tambah Buku Baru',
+    bookCatalog: 'Katalog Buku',
+    totalBooks: (count: number) => `Total ${count} buku dalam sistem.`,
+    cover: 'Sampul',
+    title: 'Judul',
+    author: 'Penulis',
+    category: 'Kategori',
+    stock: 'Stok',
+actions: 'Aksi',
+    edit: 'Edit',
+    delete: 'Hapus',
+  },
 };
 
 export default function BookManagementPage() {
+  const { locale } = useLocale();
+  const t = translations[locale];
+  
+  const [bookList, setBookList] = useState<Book[]>(books);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+
+  const handleAddNewBook = () => {
+    setSelectedBook(null);
+    setIsDialogOpen(true);
+  };
+  
+  const handleEditBook = (book: Book) => {
+    setSelectedBook(book);
+    setIsDialogOpen(true);
+  };
+
+  const handleSaveBook = (bookData: Book) => {
+    // This is mock logic, in a real app you would handle API calls
+    if (selectedBook) {
+      setBookList(prev => prev.map(b => b.id === bookData.id ? bookData : b));
+    } else {
+      const newBook = { ...bookData, id: Math.max(...bookList.map(b => b.id), 0) + 1 };
+      setBookList(prev => [...prev, newBook]);
+    }
+  };
+
+
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold font-headline">Book Management</h1>
-          <p className="text-muted-foreground">Add, edit, and manage all books in the library catalog.</p>
+          <h1 className="text-3xl font-bold font-headline">{t.pageTitle}</h1>
+          <p className="text-muted-foreground">{t.pageDescription}</p>
         </div>
-        <Button>
+        <Button onClick={handleAddNewBook}>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Book
+          {t.addNewBook}
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Book Catalog</CardTitle>
+          <CardTitle>{t.bookCatalog}</CardTitle>
           <CardDescription>
-            A total of {books.length} books in the system.
+            {t.totalBooks(bookList.length)}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -52,19 +112,19 @@ export default function BookManagementPage() {
             <TableHeader>
               <TableRow>
                 <TableHead className="hidden w-[100px] sm:table-cell">
-                  <span className="sr-only">Cover</span>
+                  <span className="sr-only">{t.cover}</span>
                 </TableHead>
-                <TableHead>Title</TableHead>
-                <TableHead>Author</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead className="hidden md:table-cell">Stock</TableHead>
+                <TableHead>{t.title}</TableHead>
+                <TableHead>{t.author}</TableHead>
+                <TableHead>{t.category}</TableHead>
+                <TableHead className="hidden md:table-cell">{t.stock}</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{t.actions}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {books.map(book => (
+              {bookList.map(book => (
                 <TableRow key={book.id}>
                   <TableCell className="hidden sm:table-cell">
                     <Image
@@ -93,9 +153,9 @@ export default function BookManagementPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                        <DropdownMenuLabel>{t.actions}</DropdownMenuLabel>
+                        <DropdownMenuItem onClick={() => handleEditBook(book)}>{t.edit}</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">{t.delete}</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -105,6 +165,13 @@ export default function BookManagementPage() {
           </Table>
         </CardContent>
       </Card>
+      
+      <BookFormDialog
+        isOpen={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        book={selectedBook}
+        onSave={handleSaveBook}
+      />
     </div>
   );
 }
