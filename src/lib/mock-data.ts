@@ -71,7 +71,7 @@ export const books: Book[] = [
     available: 1,
     coverImageUrl: findImage('history education'),
     description: 'A detailed historical account of the Majapahit empire, its rise to power, its golden age, and its eventual decline.',
-    pages: 780
+    pages: 820
   },
   {
     id: 6,
