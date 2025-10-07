@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "book_cover_1",
+      "description": "A mysterious old book with a glowing symbol on its cover.",
+      "imageUrl": "https://picsum.photos/seed/book1/300/450",
+      "imageHint": "fantasy book"
+    },
+    {
+      "id": "book_cover_2",
+      "description": "A colorful illustration of planets and spaceships.",
+      "imageUrl": "https://picsum.photos/seed/book2/300/450",
+      "imageHint": "science fiction"
+    },
+    {
+      "id": "book_cover_3",
+      "description": "A magnifying glass over a map with footprints.",
+      "imageUrl": "https://images.unsplash.com/photo-1586974722938-ffc9efea5a5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxteXN0ZXJ5JTIwbm92ZWx8ZW58MHx8fHwxNzU5NzQ5NjgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mystery novel"
+    },
+    {
+      "id": "book_cover_4",
+      "description": "A vibrant comic book panel showing a superhero in action.",
+      "imageUrl": "https://picsum.photos/seed/book4/300/450",
+      "imageHint": "comic action"
+    },
+    {
+      "id": "book_cover_5",
+      "description": "An ancient scroll unfurled next to historical artifacts.",
+      "imageUrl": "https://picsum.photos/seed/book5/300/450",
+      "imageHint": "history education"
+    },
+    {
+      "id": "book_cover_6",
+      "description": "A serene landscape painting with a large tree.",
+      "imageUrl": "https://images.unsplash.com/photo-1604009261133-30a8abf80cad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuYXR1cmUlMjBhcnR8ZW58MHx8fHwxNzU5NzUyODI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature art"
+    },
+    {
+      "id": "book_cover_7",
+      "description": "A person standing on a cliff overlooking a vast valley.",
+      "imageUrl": "https://picsum.photos/seed/book7/300/450",
+      "imageHint": "adventure travel"
+    },
+    {
+      "id": "book_cover_8",
+      "description": "Beakers and flasks with colorful liquids in a science lab.",
+      "imageUrl": "https://picsum.photos/seed/book8/300/450",
+      "imageHint": "science experiment"
+    }
+  ]
 }

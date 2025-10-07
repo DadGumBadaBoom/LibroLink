@@ -1,0 +1,123 @@
+import type { User, Book, Loan, BookCategory } from '@/lib/types';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+function findImage(hint: string) {
+  return PlaceHolderImages.find(img => img.imageHint.includes(hint))?.imageUrl ?? 'https://picsum.photos/seed/error/300/450';
+}
+
+export const users: User[] = [
+  { id: 1, name: 'Budi Hartono', nis: '12345', role: 'student', eligibility: 'Eligible', avatarUrl: 'https://picsum.photos/seed/user1/100/100' },
+  { id: 2, name: 'Siti Aminah', nis: '67890', role: 'student', eligibility: 'Ineligible - Overdue Books', avatarUrl: 'https://picsum.photos/seed/user2/100/100' },
+  { id: 3, name: 'Admin Perpustakaan', nis: 'admin01', role: 'admin', eligibility: 'Eligible', avatarUrl: 'https://picsum.photos/seed/admin1/100/100' },
+];
+
+export const books: Book[] = [
+  {
+    id: 1,
+    title: 'The Secret of the Sunda Kingdom',
+    author: 'Andrea Hirata',
+    isbn: '978-602-03-7521-9',
+    category: 'Adventure',
+    stock: 3,
+    available: 1,
+    coverImageUrl: findImage('fantasy book'),
+    description: 'An adventurous journey to uncover the lost treasures of a forgotten kingdom, blending history with thrilling fiction.'
+  },
+  {
+    id: 2,
+    title: 'Galaxy Explorers: The Andromeda Mission',
+    author: 'Dewi Lestari',
+    isbn: '978-979-3062-79-7',
+    category: 'Sci-Fi',
+    stock: 5,
+    available: 5,
+    coverImageUrl: findImage('science fiction'),
+    description: 'A team of young astronauts embarks on a perilous mission to the Andromeda galaxy, facing cosmic wonders and dangers.'
+  },
+  {
+    id: 3,
+    title: 'The Case of the Missing Keris',
+    author: 'Tere Liye',
+    isbn: '978-602-06-2248-8',
+    category: 'Mystery',
+    stock: 4,
+    available: 2,
+    coverImageUrl: findImage('mystery novel'),
+    description: 'A young detective duo in Yogyakarta tries to solve the mystery of a stolen royal heirloom before it\'s too late.'
+  },
+  {
+    id: 4,
+    title: 'Gatotkaca: The Birth of a Hero',
+    author: 'R. A. Kosasih',
+    isbn: '978-979-22-3456-7',
+    category: 'Comics',
+    stock: 10,
+    available: 10,
+    coverImageUrl: findImage('comic action'),
+    description: 'A beautifully illustrated comic that retells the legendary tale of Gatotkaca, from his miraculous birth to his epic battles.'
+  },
+  {
+    id: 5,
+    title: 'Majapahit: The Golden Empire',
+    author: 'Pramoedya Ananta Toer',
+    isbn: '978-0-14-025593-3',
+    category: 'History',
+    stock: 2,
+    available: 1,
+    coverImageUrl: findImage('history education'),
+    description: 'A detailed historical account of the Majapahit empire, its rise to power, its golden age, and its eventual decline.'
+  },
+  {
+    id: 6,
+    title: 'The Physics of Everyday Life',
+    author: 'Yohanes Surya',
+    isbn: '978-602-8533-33-0',
+    category: 'Science',
+    stock: 6,
+    available: 6,
+    coverImageUrl: findImage('science experiment'),
+    description: 'Explores complex physics principles through simple, fun, and relatable examples from our daily lives.'
+  },
+   {
+    id: 7,
+    title: 'Archipelago Adventures',
+    author: 'Trinity',
+    isbn: '978-602-8533-34-7',
+    category: 'Adventure',
+    stock: 4,
+    available: 4,
+    coverImageUrl: findImage('adventure travel'),
+    description: 'A travel diary of exciting adventures across the Indonesian archipelago, from diving in Raja Ampat to hiking in Rinjani.'
+  },
+  {
+    id: 8,
+    title: 'Indonesian Art & Heritage',
+    author: 'Jim Supangkat',
+    isbn: '978-979-8926-30-2',
+    category: 'Art',
+    stock: 3,
+    available: 2,
+    coverImageUrl: findImage('nature art'),
+    description: 'A comprehensive guide to the rich and diverse art forms and cultural heritage found throughout Indonesia.'
+  },
+];
+
+export const loans: Loan[] = [
+  { id: 1, bookId: 1, userId: 1, borrowDate: '2024-04-10', dueDate: '2024-04-24', returnDate: '2024-04-22', status: 'Returned' },
+  { id: 2, bookId: 3, userId: 1, borrowDate: '2024-05-01', dueDate: '2024-05-15', returnDate: null, status: 'Borrowed' },
+  { id: 3, bookId: 5, userId: 2, borrowDate: '2024-03-15', dueDate: '2024-03-29', returnDate: null, status: 'Overdue' },
+  { id: 4, bookId: 2, userId: 1, requestDate: '2024-05-10', borrowDate: '', dueDate: '', returnDate: null, status: 'Requested' },
+  { id: 5, bookId: 4, userId: 2, requestDate: '2024-05-11', borrowDate: '', dueDate: '', returnDate: null, status: 'Requested' },
+  { id: 6, bookId: 2, userId: 2, borrowDate: '2024-04-01', dueDate: '2024-04-15', returnDate: '2024-04-14', status: 'Returned' },
+];
+
+export const bookCategories: { name: BookCategory; icon: React.ComponentType<{ className?: string }> }[] = [
+    { name: 'Adventure', icon: require('lucide-react').Compass },
+    { name: 'Mystery', icon: require('lucide-react').KeyRound },
+    { name: 'Sci-Fi', icon: require('lucide-react').Rocket },
+    { name: 'Fantasy', icon: require('lucide-react').Sparkles },
+    { name: 'History', icon: require('lucide-react').ScrollText },
+    { name: 'Comics', icon: require('lucide-react').MessageSquareQuote },
+    { name: 'Science', icon: require('lucide-react').FlaskConical },
+    { name: 'Art', icon: require('lucide-react').Palette },
+];
