@@ -34,7 +34,7 @@ import {
 import type { User } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
-import { Upload } from 'lucide-react';
+import { Upload, Trash2 } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
 
 interface StudentFormDialogProps {
@@ -67,6 +67,7 @@ const translations = {
     ineligible: 'Ineligible - Overdue Books',
     avatar: 'Avatar',
     upload: 'Upload Image',
+    remove: 'Remove',
     cancel: 'Cancel',
     save: 'Save Student',
     toastUpdated: 'Student Updated',
@@ -88,6 +89,7 @@ const translations = {
     ineligible: 'Tidak Layak - Buku Terlambat',
     avatar: 'Avatar',
     upload: 'Unggah Gambar',
+    remove: 'Hapus',
     cancel: 'Batal',
     save: 'Simpan Siswa',
     toastUpdated: 'Siswa Diperbarui',
@@ -114,6 +116,7 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
   });
   
   const avatarUrl = form.watch('avatarUrl');
+  const defaultAvatar = 'https://picsum.photos/seed/placeholder-avatar/100/100';
 
   useEffect(() => {
     if (isOpen) {
@@ -121,7 +124,7 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
         name: '',
         nis: '',
         eligibility: 'Eligible',
-        avatarUrl: 'https://picsum.photos/seed/newstudent/100/100',
+        avatarUrl: defaultAvatar,
       });
     }
   }, [student, isOpen, form]);
@@ -135,6 +138,10 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
       };
       reader.readAsDataURL(file);
     }
+  };
+  
+  const handleRemoveImage = () => {
+    form.setValue('avatarUrl', defaultAvatar);
   };
 
 
@@ -176,10 +183,15 @@ export function StudentFormDialog({ student, isOpen, onOpenChange, onSave }: Stu
                   height={80}
                   className="rounded-full object-cover aspect-square"
                 />
-                <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
-                  <Upload className="mr-2 h-4 w-4" />
-                  {t.upload}
-                </Button>
+                <div className="flex gap-2">
+                  <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                    <Upload className="mr-2 h-4 w-4" />
+                    {t.upload}
+                  </Button>
+                  <Button type="button" variant="ghost" size="icon" onClick={handleRemoveImage} aria-label={t.remove}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
                 <Input
                   type="file"
                   ref={fileInputRef}
